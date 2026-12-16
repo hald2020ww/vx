@@ -1,9 +1,17 @@
-name: vx build
+name: SAROKH S
 
+# Manual only: nothing builds or resets automatically when files are pushed.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "reset = rebuild the tree from original YTDLnis + .github/sarokh patches | build = build APKs from the current tree"
+        type: choice
+        options:
+          - build
+          - reset
+          - reset-and-build
+        default: build
 
 permissions:
   contents: write
@@ -12,49 +20,47 @@ env:
   GH_TOKEN: ${{ github.token }}
 
 jobs:
-  build:
+  run:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      # First run only: the repo holds just the Neon patch; fetch the matching upstream source and apply it.
-      - name: Bootstrap source (upstream YTDLnis + Neon patch)
-        if: hashFiles('app/build.gradle') == ''
+      - name: Reset tree to original YTDLnis and apply SAROKH patches
+        if: inputs.mode == 'reset' || inputs.mode == 'reset-and-build'
         shell: bash
         run: |
           set -euo pipefail
+          BASE=$(tr -d '[:space:]' < .github/sarokh/UPSTREAM_BASE)
           git clone --quiet https://github.com/deniscerri/ytdlnis.git /tmp/up
-          cat vx-patch/p*.txt > /tmp/vx.patch
+          git -C /tmp/up checkout -q "$BASE"
           cd /tmp/up
-          base=""
-          for c in $(git rev-list --max-count=400 HEAD); do
-            git checkout -qf "$c"
-            if git apply --check /tmp/vx.patch 2>/dev/null; then base="$c"; break; fi
+          for ph in $(ls "$GITHUB_WORKSPACE/.github/sarokh" | sed -n 's/^\(phase[0-9]*\)\.p[0-9]*\.txt$/\1/p' | sort -u -V); do
+            echo "Applying $ph"
+            cat $(ls "$GITHUB_WORKSPACE"/.github/sarokh/$ph.p*.txt | sort -V) > "/tmp/$ph.patch"
+            git apply --whitespace=nowarn "/tmp/$ph.patch"
           done
-          [ -n "$base" ] || { echo "no upstream commit accepts the patch"; exit 1; }
-          echo "Upstream base commit: $base"
-          git apply /tmp/vx.patch
           cd "$GITHUB_WORKSPACE"
           cp -r .github /tmp/keep-github
           find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
           tar -C /tmp/up --exclude=.git --exclude=.github -cf - . | tar -xf -
           mkdir -p .github && cp -r /tmp/keep-github/. .github/
-          echo "Upstream base: $base" > UPSTREAM_BASE.txt
-          git config user.name "vx-bot"
-          git config user.email "vx-bot@users.noreply.github.com"
+          git config user.name "sarokh-bot"
+          git config user.email "sarokh-bot@users.noreply.github.com"
           git add -A
-          git commit -q -m "Import YTDLnis ($base) with Neon Dark UI"
+          git commit -q -m "SAROKH S: original YTDLnis ($BASE) + phase patches"
           git push origin HEAD:main
 
       - uses: actions/setup-java@v4
+        if: inputs.mode != 'reset'
         with:
           java-version: 17
           distribution: temurin
           cache: gradle
 
-      - name: Build debug APKs
+      - name: Build APKs
+        if: inputs.mode != 'reset'
         shell: bash
         run: |
           set +e
@@ -65,7 +71,7 @@ jobs:
           tail -n 40 build.log
 
       - name: Publish build status to build-logs branch
-        if: always()
+        if: always() && inputs.mode != 'reset'
         shell: bash
         run: |
           set +e
@@ -74,13 +80,14 @@ jobs:
           {
             echo "run: ${GITHUB_SERVER_URL}/${R}/actions/runs/${GITHUB_RUN_ID}"
             echo "status: ${S}"
-            echo "---- errors ----"
+            echo "---- what went wrong ----"
             grep -n -A25 "What went wrong" build.log 2>/dev/null | head -n 120
+            echo "---- compiler / resource errors ----"
             grep -nE "^e: |error:|AAPT|Caused by" build.log 2>/dev/null | head -n 60
             echo "---- tail (stack frames removed) ----"
             grep -vE "^\s+at " build.log 2>/dev/null | tail -n 80
           } > status.txt
-          gh api "repos/${R}/git/refs" -f ref=refs/heads/build-logs -f sha="${GITHUB_SHA}" >/dev/null 2>&1 || true
+          gh api "repos/${R}/git/refs" -f ref=refs/heads/build-logs -f sha="$(git rev-parse HEAD)" >/dev/null 2>&1 || true
           SHA=$(gh api "repos/${R}/contents/status.txt?ref=build-logs" --jq .sha 2>/dev/null || true)
           gh api -X PUT "repos/${R}/contents/status.txt" -f message="build ${GITHUB_RUN_NUMBER}: ${S}" \
             -f content="$(base64 -w0 status.txt)" -f branch=build-logs ${SHA:+-f sha="$SHA"} >/dev/null
@@ -89,19 +96,19 @@ jobs:
         if: always() && hashFiles('app/build/outputs/apk/**/*.apk') != ''
         uses: actions/upload-artifact@v4
         with:
-          name: ytdlnis-neon-apks
+          name: SAROKH-S-apks
           path: app/build/outputs/apk/**/*.apk
 
       - name: Create release
         if: always() && hashFiles('app/build/outputs/apk/**/*.apk') != ''
         shell: bash
         run: |
-          TAG="neon-${GITHUB_RUN_NUMBER}"
-          gh release create "$TAG" --target "$(git rev-parse HEAD)" --title "YTDLnis Neon ($TAG)" \
-            --notes "Neon Dark UI build (debug-signed)." \
+          TAG="sarokh-${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" --target "$(git rev-parse HEAD)" --title "SAROKH S ($TAG)" \
+            --notes "SAROKH S (debug-signed test build). Not an official release." \
             $(find app/build/outputs/apk -name '*.apk')
 
       - name: Fail the job if Gradle failed
-        if: always()
+        if: always() && inputs.mode != 'reset'
         shell: bash
         run: '[ "$(cat build.status 2>/dev/null)" = "0" ]'
