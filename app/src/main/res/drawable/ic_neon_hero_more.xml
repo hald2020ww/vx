@@ -6,12 +6,12 @@
     <path android:pathData="M75,4a60,60 0,1 1,-0.1 0z" android:strokeWidth="1.2" android:fillColor="#00000000">
         <aapt:attr name="android:strokeColor">
             <gradient android:type="linear" android:startX="15" android:startY="4" android:endX="135" android:endY="124">
-                <item android:offset="0" android:color="#FFFF2D6F"/>
+                <item android:offset="0" android:color="#FFFF004C"/>
                 <item android:offset="1" android:color="#22A64DFF"/>
             </gradient>
         </aapt:attr>
     </path>
-    <path android:pathData="M30,118 C55,110 95,110 120,118 C95,124 55,124 30,118Z" android:fillColor="#88FF2D6F"/>
+    <path android:pathData="M30,118 C55,110 95,110 120,118 C95,124 55,124 30,118Z" android:fillColor="#88FF004C"/>
     <path android:pathData="M56,50 L56,40 A19,19 0,0 1,94 40 L94,50" android:strokeColor="#FFE85A9A"
         android:strokeWidth="7" android:fillColor="#00000000" android:strokeLineCap="round"/>
     <path android:pathData="M48,48 L102,48 Q114,48 114,60 L114,98 Q114,110 102,110 L48,110 Q36,110 36,98 L36,60 Q36,48 48,48Z"

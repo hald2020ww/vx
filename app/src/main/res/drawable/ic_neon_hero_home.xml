@@ -1,50 +1,69 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Home empty state: download folder with video / image / music cards floating above it. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
-    android:width="240dp" android:height="220dp"
-    android:viewportWidth="240" android:viewportHeight="220">
-    <!-- halo ring -->
-    <path android:pathData="M120,10a100,100 0,1 1,-0.1 0z" android:strokeWidth="1.5" android:fillColor="#00000000">
-        <aapt:attr name="android:strokeColor">
-            <gradient android:type="linear" android:startX="20" android:startY="10" android:endX="220" android:endY="210">
-                <item android:offset="0" android:color="#FFFF2D6F"/>
-                <item android:offset="0.5" android:color="#80A64DFF"/>
-                <item android:offset="1" android:color="#00A64DFF"/>
-            </gradient>
-        </aapt:attr>
-    </path>
+    android:width="260dp"
+    android:height="230dp"
+    android:viewportWidth="260"
+    android:viewportHeight="230">
     <!-- floor glow -->
-    <path android:pathData="M40,182 C80,170 160,170 200,182 C160,192 80,192 40,182Z">
+    <path android:pathData="M30,196 C80,182 180,182 230,196 C180,214 80,214 30,196Z">
         <aapt:attr name="android:fillColor">
-            <gradient android:type="radial" android:centerX="120" android:centerY="182" android:gradientRadius="80">
-                <item android:offset="0" android:color="#AAFF2D6F"/>
-                <item android:offset="1" android:color="#00FF2D6F"/>
+            <gradient android:type="radial" android:centerX="130" android:centerY="198" android:gradientRadius="105">
+                <item android:offset="0" android:color="#99C34BFF"/>
+                <item android:offset="1" android:color="#008B00FF"/>
             </gradient>
         </aapt:attr>
     </path>
-    <!-- back cards -->
-    <path android:pathData="M58,62 L160,44 Q172,42 174,54 L186,128 Q188,140 176,142 L74,160 Q62,162 60,150 L48,76 Q46,64 58,62Z"
-        android:fillColor="#40A64DFF" android:strokeColor="#66E5D4FF" android:strokeWidth="1"/>
-    <path android:pathData="M70,76 L172,68 Q184,67 185,79 L188,150 Q189,162 177,163 L76,170 Q64,171 63,159 L60,88 Q59,76 70,76Z"
-        android:fillColor="#55B77BFF" android:strokeColor="#80E5D4FF" android:strokeWidth="1"/>
-    <!-- front card -->
-    <path android:pathData="M84,88 L184,88 Q198,88 198,102 L198,164 Q198,178 184,178 L84,178 Q70,178 70,164 L70,102 Q70,88 84,88Z"
-        android:strokeColor="#FFFF4F8F" android:strokeWidth="2">
+    <path android:pathData="M60,198 C100,206 160,206 200,198" android:strokeWidth="2" android:strokeColor="#FFFF168F" android:fillColor="#00000000" android:strokeLineCap="round"/>
+    <!-- video card -->
+    <path android:pathData="M44,86 L104,66 Q112,63 115,71 L130,116 Q133,124 125,127 L65,147 Q57,150 54,142 L39,97 Q36,89 44,86Z"
+        android:strokeColor="#66FFFFFF" android:strokeWidth="1">
         <aapt:attr name="android:fillColor">
-            <gradient android:type="linear" android:startX="70" android:startY="88" android:endX="198" android:endY="178">
-                <item android:offset="0" android:color="#CC6D2BC4"/>
-                <item android:offset="1" android:color="#CCC2134F"/>
+            <gradient android:type="linear" android:startX="40" android:startY="70" android:endX="130" android:endY="148">
+                <item android:offset="0" android:color="#FFB02BD6"/>
+                <item android:offset="1" android:color="#FF6A1BC0"/>
             </gradient>
         </aapt:attr>
     </path>
-    <path android:pathData="M70,160 L108,128 L132,150 L152,134 L198,166 L198,164 Q198,178 184,178 L84,178 Q70,178 70,164Z"
-        android:fillColor="#55FFFFFF"/>
-    <path android:pathData="M178,106a8,8 0,1 1,-0.1 0z" android:fillColor="#AAFF6BDF"/>
-    <path android:pathData="M120,112 L146,128 L120,144Z" android:fillColor="#F2FFFFFF"/>
-    <!-- download badge -->
-    <path android:pathData="M190,152a26,26 0,1 1,-0.1 0z" android:fillColor="#FFC2134F"
-        android:strokeColor="#FFFF6B9A" android:strokeWidth="2"/>
-    <path android:pathData="M190,162 L190,186 M180,177 L190,187 L200,177 M178,192 L202,192"
-        android:strokeColor="#FFFFFFFF" android:strokeWidth="3.5" android:strokeLineCap="round"
-        android:strokeLineJoin="round" android:fillColor="#00000000"/>
+    <path android:pathData="M80,98 L104,114 L74,124Z" android:fillColor="#F2FFFFFF"/>
+    <!-- image card -->
+    <path android:pathData="M104,52 L158,40 Q166,38 168,46 L180,92 Q182,100 174,102 L120,114 Q112,116 110,108 L98,62 Q96,54 104,52Z"
+        android:strokeColor="#66FFFFFF" android:strokeWidth="1">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="100" android:startY="40" android:endX="180" android:endY="110">
+                <item android:offset="0" android:color="#FFD43AC8"/>
+                <item android:offset="1" android:color="#FF7C16C4"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M112,100 L134,70 L148,88 L158,76 L172,98Z" android:fillColor="#99FFC1F0"/>
+    <!-- music card -->
+    <path android:pathData="M158,74 L204,84 Q212,86 210,94 L200,138 Q198,146 190,144 L144,134 Q136,132 138,124 L148,80 Q150,72 158,74Z"
+        android:strokeColor="#66FFFFFF" android:strokeWidth="1">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="140" android:startY="76" android:endX="210" android:endY="144">
+                <item android:offset="0" android:color="#FF9B33E6"/>
+                <item android:offset="1" android:color="#FF5B14B0"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M184,92 L184,118 M184,92 L168,96 L168,122 M168,122a6,5 0,1 1,-0.1 0z M184,118a6,5 0,1 1,-0.1 0z"
+        android:strokeColor="#FFFFE8FF" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#FFFFE8FF"/>
+    <!-- folder back + front -->
+    <path android:pathData="M72,128 L104,128 L112,138 L188,138 Q196,138 196,146 L196,176 L72,176Z" android:fillColor="#FFB5176E"/>
+    <path android:pathData="M66,142 L194,142 Q204,142 202,152 L194,190 Q192,198 184,198 L76,198 Q68,198 66,190 L60,152 Q58,142 66,142Z"
+        android:strokeColor="#FFFF6FB4" android:strokeWidth="1.5">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="60" android:startY="142" android:endX="204" android:endY="198">
+                <item android:offset="0" android:color="#FFFF168F"/>
+                <item android:offset="1" android:color="#FF8B00FF"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M130,152 L130,180 M118,170 L130,182 L142,170" android:strokeColor="#FFFFFFFF" android:strokeWidth="6"
+        android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000"/>
+    <!-- sparkles -->
+    <path android:pathData="M214,60a3,3 0,1 1,-0.1 0z" android:fillColor="#FFFF168F"/>
+    <path android:pathData="M54,60a2,2 0,1 1,-0.1 0z" android:fillColor="#FFC34BFF"/>
 </vector>

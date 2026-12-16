@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SAROKH S rocket mark: tilted rocket with red -> violet gradient. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <group android:pivotX="32" android:pivotY="32" android:rotation="45">
+        <!-- flame -->
+        <path android:pathData="M26,44 L32,60 L38,44 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="32" android:startY="44" android:endX="32" android:endY="60">
+                    <item android:offset="0" android:color="#FFFF8A3D"/>
+                    <item android:offset="1" android:color="#00FF004C"/>
+                </gradient>
+            </aapt:attr>
+        </path>
+        <!-- fins -->
+        <path android:pathData="M21,34 L9,48 L21,45 Z" android:fillColor="#FFC34BFF"/>
+        <path android:pathData="M43,34 L55,48 L43,45 Z" android:fillColor="#FFC34BFF"/>
+        <!-- body -->
+        <path android:pathData="M32,4 C43,14 47,28 44,44 L20,44 C17,28 21,14 32,4 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="20" android:startY="8" android:endX="46" android:endY="44">
+                    <item android:offset="0" android:color="#FFFF168F"/>
+                    <item android:offset="0.55" android:color="#FFFF004C"/>
+                    <item android:offset="1" android:color="#FF8B00FF"/>
+                </gradient>
+            </aapt:attr>
+        </path>
+        <!-- window -->
+        <path android:pathData="M32,20a6,6 0,1 1,-0.1 0z" android:fillColor="#FF09051A"/>
+        <path android:pathData="M32,22a4,4 0,1 1,-0.1 0z" android:fillColor="#FFEBD9FF"/>
+    </group>
+</vector>

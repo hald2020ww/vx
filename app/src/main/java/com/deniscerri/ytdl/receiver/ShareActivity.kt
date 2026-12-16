@@ -12,12 +12,14 @@ import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.util.Patterns
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.WindowManager
 import android.widget.Toast
 import androidx.core.view.ViewCompat
+import androidx.fragment.app.DialogFragment
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
@@ -36,6 +38,7 @@ import com.deniscerri.ytdl.database.viewmodel.DownloadViewModel
 import com.deniscerri.ytdl.database.viewmodel.HistoryViewModel
 import com.deniscerri.ytdl.database.viewmodel.ResultViewModel
 import com.deniscerri.ytdl.ui.BaseActivity
+import com.deniscerri.ytdl.ui.downloadcard.CompactQuickDownloadSheet
 import com.deniscerri.ytdl.util.Extensions.extractURL
 import com.deniscerri.ytdl.util.ThemeUtil
 import kotlinx.coroutines.CoroutineScope
@@ -58,6 +61,10 @@ class ShareActivity : BaseActivity() {
     private lateinit var sharedPreferences: SharedPreferences
     private lateinit var navController: NavController
     private var quickDownload by Delegates.notNull<Boolean>()
+
+    private companion object {
+        const val COMPACT_TAG = "compactQuickDownload"
+    }
 
     private lateinit var wm: WindowManager
     private lateinit var myView: View
@@ -198,9 +205,14 @@ class ShareActivity : BaseActivity() {
 
                     downloadCardViewModel.setResultItem(result)
                     downloadCardViewModel.setDownloadItem(null)
-                    val bundle = Bundle()
-                    bundle.putSerializable("type", downloadType)
-                    navController.setGraph(R.navigation.share_nav_graph, bundle)
+                    val useCompact = sharedPreferences.getBoolean("compact_quick_sheet", true) &&
+                            downloadType != DownloadType.command &&
+                            Patterns.WEB_URL.matcher(inputQuery).matches()
+                    if (useCompact) {
+                        showCompactSheet(downloadType)
+                    } else {
+                        openFullDownloadCard(downloadType)
+                    }
                 }else{
                     Toast.makeText(this@ShareActivity, "${getString(R.string.downloading)} $inputQuery", Toast.LENGTH_SHORT).show()
 
@@ -216,6 +228,39 @@ class ShareActivity : BaseActivity() {
             }
         }
     }
+    /** vx: small bottom sheet used for quick downloads from the share menu. */
+    private fun showCompactSheet(type: DownloadType) {
+        runCatching { supportFragmentManager.findFragmentByTag(COMPACT_TAG) as? DialogFragment }.getOrNull()?.dismissAllowingStateLoss()
+        val sheet = CompactQuickDownloadSheet()
+        sheet.arguments = Bundle().apply { putSerializable("type", type) }
+        sheet.show(supportFragmentManager, COMPACT_TAG)
+    }
+
+    /** Opens the original, full download card (all options). */
+    fun openFullDownloadCard(type: DownloadType) {
+        val bundle = Bundle()
+        bundle.putSerializable("type", type)
+        navController.setGraph(R.navigation.share_nav_graph, bundle)
+    }
+
+    fun openPlaylistSelection(resultIDs: LongArray) {
+        val bundle = Bundle()
+        bundle.putLongArray("resultIDs", resultIDs)
+        setGraphWithStart(R.id.selectPlaylistItemsDialog, bundle)
+    }
+
+    fun openDuplicates(duplicates: ArrayList<DownloadViewModel.AlreadyExistsIDs>) {
+        val bundle = Bundle()
+        bundle.putSerializable("duplicates", duplicates)
+        setGraphWithStart(R.id.downloadsAlreadyExistDialog2, bundle)
+    }
+
+    private fun setGraphWithStart(startDestinationId: Int, args: Bundle) {
+        val graph = navController.navInflater.inflate(R.navigation.share_nav_graph)
+        graph.setStartDestination(startDestinationId)
+        navController.setGraph(graph, args)
+    }
+
     override fun onConfigurationChanged(newConfig: Configuration) {
         startActivity(Intent(this, MainActivity::class.java))
         super.onConfigurationChanged(newConfig)

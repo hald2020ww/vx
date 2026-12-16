@@ -1,32 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Reusable YTDLnis wordmark pill. Always LTR because the brand name is Latin. -->
+<!-- SAROKH S wordmark pill: rocket + white "صاروخ" + gradient-pink "S". Always LTR as a unit. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:background="@drawable/bg_neon_logo_pill"
-    android:layoutDirection="ltr"
+    android:gravity="center_vertical"
     android:importantForAccessibility="noHideDescendants"
+    android:layoutDirection="ltr"
     android:orientation="horizontal"
-    android:paddingHorizontal="18dp"
-    android:paddingVertical="7dp">
+    android:paddingStart="8dp"
+    android:paddingEnd="18dp"
+    android:paddingVertical="4dp">
+
+    <ImageView
+        android:layout_width="34dp"
+        android:layout_height="34dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_sarokh_rocket" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:shadowColor="#AAFF2D6F"
+        android:layout_marginStart="6dp"
+        android:shadowColor="#AAFF168F"
         android:shadowRadius="12"
-        android:text="@string/neon_logo_ytdl"
-        android:textColor="@color/neon_red"
-        android:textSize="22sp"
-        android:textStyle="bold|italic" />
+        android:text="@string/neon_logo_s"
+        android:textColor="@color/neon_pink"
+        android:textSize="24sp"
+        android:textStyle="bold" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:shadowColor="#88A64DFF"
-        android:shadowRadius="12"
-        android:text="@string/neon_logo_nis"
-        android:textColor="@color/neon_lilac"
+        android:layout_marginStart="6dp"
+        android:text="@string/neon_logo_name"
+        android:textColor="@color/neon_text"
         android:textSize="22sp"
-        android:textStyle="bold|italic" />
+        android:textStyle="bold" />
 </LinearLayout>
