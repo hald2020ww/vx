@@ -12,8 +12,8 @@
     android:visibility="gone">
 
     <ImageView
-        android:layout_width="240dp"
-        android:layout_height="220dp"
+        android:layout_width="260dp"
+        android:layout_height="230dp"
         android:adjustViewBounds="true"
         android:importantForAccessibility="no"
         android:scaleType="fitCenter"

@@ -1,54 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Neon Dark identity (vx redesign). One source of truth for every neon colour. -->
 <resources>
-    <color name="neon_void">#FF07040E</color>
-    <color name="neon_base">#FF0C0716</color>
-    <color name="neon_red">#FFFF2D6F</color>
-    <color name="neon_red_deep">#FFC2134F</color>
-    <color name="neon_pink">#FFFF4FD8</color>
-    <color name="neon_violet">#FFA64DFF</color>
-    <color name="neon_violet_deep">#FF5B21B6</color>
-    <color name="neon_lilac">#FFE5D4FF</color>
-    <color name="neon_text">#FFF6EEFF</color>
-    <color name="neon_text_muted">#FFB9A8D4</color>
+    <color name="neon_void">#FF07030F</color>
+    <color name="neon_base">#FF09051A</color>
+    <color name="neon_red">#FFFF004C</color>
+    <color name="neon_red_deep">#FFC4003D</color>
+    <color name="neon_pink">#FFFF168F</color>
+    <color name="neon_violet">#FFC34BFF</color>
+    <color name="neon_violet_deep">#FF8B00FF</color>
+    <color name="neon_lilac">#FFEBD9FF</color>
+    <color name="neon_text">#FFFFFFFF</color>
+    <color name="neon_text_muted">#FFC9BCD9</color>
 
     <!-- glass layers -->
-    <color name="neon_glass">#C2190E2C</color>
-    <color name="neon_glass_high">#D9241440</color>
-    <color name="neon_glass_stroke">#806B3FD0</color>
-    <color name="neon_glass_stroke_hot">#B3FF2D6F</color>
+    <color name="neon_glass">#C2170D2C</color>
+    <color name="neon_glass_high">#D91E1238</color>
+    <color name="neon_glass_stroke">#808B00FF</color>
+    <color name="neon_glass_stroke_hot">#B3FF004C</color>
 
     <!-- Material 3 roles -->
-    <color name="neon_primary">#FFFF2D6F</color>
+    <color name="neon_primary">#FFFF004C</color>
     <color name="neon_onPrimary">#FFFFFFFF</color>
-    <color name="neon_primaryContainer">#FF6A0F3A</color>
-    <color name="neon_onPrimaryContainer">#FFFFD9E4</color>
-    <color name="neon_secondary">#FFB77BFF</color>
-    <color name="neon_onSecondary">#FF2A0B52</color>
-    <color name="neon_secondaryContainer">#FF8A1448</color>
-    <color name="neon_onSecondaryContainer">#FFFFE3EC</color>
-    <color name="neon_tertiary">#FFFF6BDF</color>
+    <color name="neon_primaryContainer">#FF6B0030</color>
+    <color name="neon_onPrimaryContainer">#FFFFD9E3</color>
+    <color name="neon_secondary">#FFC34BFF</color>
+    <color name="neon_onSecondary">#FF2B0057</color>
+    <color name="neon_secondaryContainer">#FF86002F</color>
+    <color name="neon_onSecondaryContainer">#FFFFE0EA</color>
+    <color name="neon_tertiary">#FFFF168F</color>
     <color name="neon_onTertiary">#FF4A0040</color>
-    <color name="neon_tertiaryContainer">#FF5E1253</color>
+    <color name="neon_tertiaryContainer">#FF5C0A45</color>
     <color name="neon_onTertiaryContainer">#FFFFD7F3</color>
     <color name="neon_error">#FFFF6B6B</color>
     <color name="neon_onError">#FF450008</color>
     <color name="neon_errorContainer">#FF7A1020</color>
     <color name="neon_onErrorContainer">#FFFFDAD8</color>
-    <color name="neon_surface">#FF0C0716</color>
+    <color name="neon_surface">#FF09051A</color>
     <color name="neon_onSurface">#FFF6EEFF</color>
-    <color name="neon_surfaceVariant">#FF2A1C40</color>
-    <color name="neon_onSurfaceVariant">#FFC9B8E2</color>
-    <color name="neon_outline">#FF7A55B8</color>
-    <color name="neon_outlineVariant">#FF3E2A60</color>
+    <color name="neon_surfaceVariant">#FF2A1646</color>
+    <color name="neon_onSurfaceVariant">#FFC9BCD9</color>
+    <color name="neon_outline">#FF8B4DD6</color>
+    <color name="neon_outlineVariant">#FF3A1F66</color>
     <color name="neon_inverseSurface">#FFF6EEFF</color>
     <color name="neon_inverseOnSurface">#FF1A1028</color>
-    <color name="neon_inversePrimary">#FFB0124A</color>
-    <color name="neon_surfaceContainerLowest">#FF07040E</color>
-    <color name="neon_surfaceContainerLow">#FF130B21</color>
-    <color name="neon_surfaceContainer">#FF190F2B</color>
-    <color name="neon_surfaceContainerHigh">#FF211437</color>
-    <color name="neon_surfaceContainerHighest">#FF2A1A45</color>
-    <color name="neon_surfaceBright">#FF33204F</color>
-    <color name="neon_surfaceDim">#FF07040E</color>
+    <color name="neon_inversePrimary">#FFB00036</color>
+    <color name="neon_surfaceContainerLowest">#FF07030F</color>
+    <color name="neon_surfaceContainerLow">#FF110A22</color>
+    <color name="neon_surfaceContainer">#FF170D2C</color>
+    <color name="neon_surfaceContainerHigh">#FF1F1338</color>
+    <color name="neon_surfaceContainerHighest">#FF281946</color>
+    <color name="neon_surfaceBright">#FF33205A</color>
+    <color name="neon_surfaceDim">#FF07030F</color>
 </resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compact_close">إغلاق</string>
+    <string name="compact_download_now">تنزيل الآن</string>
+    <string name="compact_advanced">الإعدادات المتقدمة</string>
+    <string name="compact_best">أفضل جودة</string>
+    <string name="compact_remember">تذكّر آخر اختيار</string>
+    <string name="compact_loading">جارٍ جلب المعلومات…</string>
+    <string name="compact_started">بدأ التنزيل</string>
+    <string name="compact_title">تنزيل سريع</string>
+    <string name="compact_schedule">جدولة</string>
+    <string name="compact_default">افتراضي</string>
+</resources>

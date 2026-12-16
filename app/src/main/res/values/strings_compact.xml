@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compact_logo" translatable="false">صاروخ S</string>
+    <string name="compact_close">Close</string>
+    <string name="compact_download_now">Download now</string>
+    <string name="compact_advanced">Advanced settings</string>
+    <string name="compact_best">Best quality</string>
+    <string name="compact_remember">Remember last choice</string>
+    <string name="compact_loading">Loading info…</string>
+    <string name="compact_started">Download started</string>
+    <string name="compact_title">Quick download</string>
+    <string name="compact_schedule">Schedule</string>
+    <string name="compact_default">Default</string>
+</resources>
