@@ -1,118 +1,84 @@
-run: https://github.com/hald2020ww/vx/actions/runs/49757015471
-status: 1
+run: https://github.com/hald2020ww/vx/actions/runs/49828232909
+status: 0
 ---- errors ----
-4942:* What went wrong:
-4943-Execution failed for task ':app:processGithubDebugResources'.
-4944-> A failure occurred while executing com.android.build.gradle.internal.res.LinkApplicationAndroidResourcesTask$TaskAction
-4945-   > Android resource linking failed
-4946-     com.deniscerri.ytdl.app-mergeGithubDebugResources-92:/layout/neon_logo_badge.xml:21: error: resource string/neon_logo_ytdl (aka com.sarokhs.downloader:string/neon_logo_ytdl) not found.
-4947-     com.deniscerri.ytdl.app-mergeGithubDebugResources-92:/layout/neon_logo_badge.xml:31: error: resource string/neon_logo_nis (aka com.sarokhs.downloader:string/neon_logo_nis) not found.
-4948-     error: failed linking file resources.
-4949-
-4950-
-4951-* Try:
-4952-> Run with --info or --debug option to get more log output.
-4953-> Run with --scan to get full insights.
-4954-> Get more help at https://help.gradle.org.
-4955-
-4956-* Exception is:
-4957-org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:processGithubDebugResources'.
-4958-	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:130)
-4959-	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:293)
-4960-	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:128)
-4961-	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:116)
-4962-	at org.gradle.api.internal.tasks.execution.ProblemsTaskPathTrackingTaskExecuter.execute(ProblemsTaskPathTrackingTaskExecuter.java:40)
-4963-	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
-4964-	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
-4965-	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
-4966-	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
-4967-	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
-4946:     com.deniscerri.ytdl.app-mergeGithubDebugResources-92:/layout/neon_logo_badge.xml:21: error: resource string/neon_logo_ytdl (aka com.sarokhs.downloader:string/neon_logo_ytdl) not found.
-4947:     com.deniscerri.ytdl.app-mergeGithubDebugResources-92:/layout/neon_logo_badge.xml:31: error: resource string/neon_logo_nis (aka com.sarokhs.downloader:string/neon_logo_nis) not found.
-4948:     error: failed linking file resources.
-4990:Caused by: org.gradle.workers.internal.DefaultWorkerExecutor$WorkExecutionException: A failure occurred while executing com.android.build.gradle.internal.res.LinkApplicationAndroidResourcesTask$TaskAction
-5115:Caused by: com.android.builder.internal.aapt.v2.Aapt2Exception: Android resource linking failed
-5116:com.deniscerri.ytdl.app-mergeGithubDebugResources-92:/layout/neon_logo_badge.xml:21: error: resource string/neon_logo_ytdl (aka com.sarokhs.downloader:string/neon_logo_ytdl) not found.
-5117:com.deniscerri.ytdl.app-mergeGithubDebugResources-92:/layout/neon_logo_badge.xml:31: error: resource string/neon_logo_nis (aka com.sarokhs.downloader:string/neon_logo_nis) not found.
-5118:error: failed linking file resources.
 ---- tail (stack frames removed) ----
-Properties should be assigned using the 'propName = value' syntax. Setting a property via the Gradle-generated 'propName value' or 'propName(value)' syntax in Groovy DSL has been deprecated. This is scheduled to be removed in Gradle 10.0. Use assignment ('enable = <value>') instead. Consult the upgrading guide for further information: https://docs.gradle.org/8.13/userguide/upgrading_version_8.html#groovy_space_assignment_syntax
-Build file '/home/runner/work/vx/vx/app/build.gradle': line 143
-Properties should be assigned using the 'propName = value' syntax. Setting a property via the Gradle-generated 'propName value' or 'propName(value)' syntax in Groovy DSL has been deprecated. This is scheduled to be removed in Gradle 10.0. Use assignment ('universalApk = <value>') instead. Consult the upgrading guide for further information: https://docs.gradle.org/8.13/userguide/upgrading_version_8.html#groovy_space_assignment_syntax
-Build file '/home/runner/work/vx/vx/app/build.gradle': line 147
-Properties should be assigned using the 'propName = value' syntax. Setting a property via the Gradle-generated 'propName value' or 'propName(value)' syntax in Groovy DSL has been deprecated. This is scheduled to be removed in Gradle 10.0. Use assignment ('kotlinCompilerExtensionVersion = <value>') instead. Consult the upgrading guide for further information: https://docs.gradle.org/8.13/userguide/upgrading_version_8.html#groovy_space_assignment_syntax
-Build file '/home/runner/work/vx/vx/app/build.gradle': line 158
-Properties should be assigned using the 'propName = value' syntax. Setting a property via the Gradle-generated 'propName value' or 'propName(value)' syntax in Groovy DSL has been deprecated. This is scheduled to be removed in Gradle 10.0. Use assignment ('useLegacyPackaging = <value>') instead. Consult the upgrading guide for further information: https://docs.gradle.org/8.13/userguide/upgrading_version_8.html#groovy_space_assignment_syntax
-Build file '/home/runner/work/vx/vx/app/build.gradle': line 169
-Properties should be assigned using the 'propName = value' syntax. Setting a property via the Gradle-generated 'propName value' or 'propName(value)' syntax in Groovy DSL has been deprecated. This is scheduled to be removed in Gradle 10.0. Use assignment ('generateLocaleConfig = <value>') instead. Consult the upgrading guide for further information: https://docs.gradle.org/8.13/userguide/upgrading_version_8.html#groovy_space_assignment_syntax
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/ui/more/settings/advanced/generateyoutubepotokens/webview/PoTokenWebViewLoginActivity.kt:262:25 'fun rememberWebViewState(url: String, additionalHttpHeaders: Map<String, String> = ...): WebViewState' is deprecated. accompanist/web is deprecated and the API is no longer maintained. 
+We recommend forking the implementation and customising it to your needs. 
+For more information please visit https://google.github.io/accompanist/web.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/ui/more/settings/downloading/DownloadSettingsModule.kt:218:90 No cast needed.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/ui/more/settings/downloading/DownloadSettingsModule.kt:219:88 No cast needed.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/ui/more/settings/folder/FolderSettingsModule.kt:160:45 Unchecked cast of 'Any!' to 'HashSet<String>'.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/ui/more/settings/general/GeneralSettingsModule.kt:221:28 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/ui/more/settings/general/GeneralSettingsModule.kt:221:43 'fun getMetrics(p0: DisplayMetrics!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/ui/more/settings/updating/PackagesFragment.kt:211:41 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/ui/more/settings/updating/PackagesFragment.kt:211:56 'fun getMetrics(p0: DisplayMetrics!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/ui/more/terminal/MkSession.kt:256:51 Unnecessary non-null assertion (!!) on a non-null receiver of type 'File'.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/ui/more/terminal/TerminalActivity.kt:57:28 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/ui/more/terminal/TerminalFragment.kt:280:35 'fun setText(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/ui/more/terminal/virtualkeys/VirtualKeysView.kt:252:29 'static field HAPTIC_FEEDBACK_ENABLED: String' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/ui/welcome/WelcomeActivity.kt:39:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/ui/welcome/WelcomePermissionsFragment.kt:43:9 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
 
-> Task :app:preBuild UP-TO-DATE
-> Task :app:preGithubDebugBuild UP-TO-DATE
-> Task :app:mergeGithubDebugNativeDebugMetadata NO-SOURCE
-> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :app:generateGithubDebugResValues
-> Task :app:dataBindingMergeDependencyArtifactsGithubDebug
-> Task :app:extractGithubDebugSupportedLocales
-> Task :app:generateGithubDebugResources
-> Task :app:generateGithubDebugBuildConfig
-> Task :app:generateGithubDebugLocaleConfig
-> Task :app:checkGithubDebugAarMetadata
-> Task :app:processGithubDebugNavigationResources
-> Task :app:compileGithubDebugNavigationResources
-> Task :app:mapGithubDebugSourceSetPaths
-> Task :app:createGithubDebugCompatibleScreenManifests
-> Task :app:extractDeepLinksGithubDebug
-> Task :app:mergeGithubDebugResources
-> Task :app:processGithubDebugMainManifest
-> Task :app:dataBindingGenBaseClassesGithubDebug
-> Task :app:processGithubDebugManifest
-> Task :app:javaPreCompileGithubDebug
-> Task :app:mergeGithubDebugShaders
-> Task :app:compileGithubDebugShaders NO-SOURCE
-> Task :app:generateGithubDebugAssets UP-TO-DATE
-> Task :app:mergeGithubDebugAssets
-> Task :app:compressGithubDebugAssets
-> Task :app:checkGithubDebugDuplicateClasses
-> Task :app:desugarGithubDebugFileDependencies
-> Task :app:processGithubDebugManifestForPackage
-> Task :app:l8DexDesugarLibGithubDebug
-> Task :app:mergeExtDexGithubDebug
-> Task :app:mergeLibDexGithubDebug
-> Task :app:mergeGithubDebugJniLibFolders
-> Task :app:mergeGithubDebugNativeLibs
-> Task :app:processGithubDebugResources FAILED
-> Task :app:validateSigningGithubDebug
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/ui/welcome/WelcomePermissionsFragment.kt:44:9 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/ui/welcome/WelcomePermissionsFragment.kt:45:9 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/util/Extensions.kt:142:23 Check for instance is always 'true'.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/util/ThemeUtil.kt:76:9 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/util/ThemeUtil.kt:77:9 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/util/UiUtil.kt:786:31 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/util/UiUtil.kt:786:46 'fun getMetrics(p0: DisplayMetrics!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/util/UiUtil.kt:977:31 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/util/UiUtil.kt:977:46 'fun getMetrics(p0: DisplayMetrics!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/util/UiUtil.kt:1111:32 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/util/UiUtil.kt:1111:47 'fun getMetrics(p0: DisplayMetrics!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/util/UiUtil.kt:1165:39 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/util/UiUtil.kt:1169:29 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/util/UiUtil.kt:1171:29 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/util/UiUtil.kt:1304:36 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/util/UiUtil.kt:1304:51 'fun getMetrics(p0: DisplayMetrics!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/util/UiUtil.kt:1336:36 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/util/UiUtil.kt:1336:51 'fun getMetrics(p0: DisplayMetrics!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/util/UiUtil.kt:2239:23 'fun setText(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/util/UiUtil.kt:2271:27 'fun setText(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/util/UiUtil.kt:3202:35 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/util/UiUtil.kt:3202:50 'fun getMetrics(p0: DisplayMetrics!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/util/UiUtil.kt:3210:31 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/util/UiUtil.kt:3210:46 'fun getMetrics(p0: DisplayMetrics!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/util/extractors/newpipe/NewPipeDownloaderImpl.kt:29:39 'fun create(contentType: MediaType?, content: ByteArray, offset: Int = ..., byteCount: Int = ...): RequestBody' is deprecated. Moved to extension function. Put the 'content' argument first to fix Java.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/util/extractors/newpipe/NewPipeUtil.kt:167:44 'field isVideoOnly: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/util/extractors/newpipe/NewPipeUtil.kt:424:62 Unnecessary safe call on a non-null receiver of type 'Format'.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/util/extractors/ytdlp/YTDLPUtil.kt:668:13 Condition is always 'false'.
+w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/work/DownloadWorker.kt:120:25 'constructor(p0: AssetManager!, p1: DisplayMetrics!, p2: Configuration!): Resources' is deprecated. Deprecated in Java.
+
+> Task :app:compileGithubDebugJavaWithJavac
+> Task :app:dexBuilderGithubDebug
+> Task :app:mergeGithubDebugGlobalSynthetics
+> Task :app:processGithubDebugJavaRes
+> Task :app:mergeProjectDexGithubDebug
+> Task :app:mergeGithubDebugJavaResource
+> Task :app:packageGithubDebug
+> Task :app:createGithubDebugApkListingFileRedirect
+> Task :app:assembleGithubDebug
 
 [Incubating] Problems report is available at: file:///home/runner/work/vx/vx/build/reports/problems/problems-report.html
 
-FAILURE: Build failed with an exception.
-
-* What went wrong:
-Execution failed for task ':app:processGithubDebugResources'.
-> A failure occurred while executing com.android.build.gradle.internal.res.LinkApplicationAndroidResourcesTask$TaskAction
-   > Android resource linking failed
-     com.deniscerri.ytdl.app-mergeGithubDebugResources-92:/layout/neon_logo_badge.xml:21: error: resource string/neon_logo_ytdl (aka com.sarokhs.downloader:string/neon_logo_ytdl) not found.
-     com.deniscerri.ytdl.app-mergeGithubDebugResources-92:/layout/neon_logo_badge.xml:31: error: resource string/neon_logo_nis (aka com.sarokhs.downloader:string/neon_logo_nis) not found.
-     error: failed linking file resources.
-
-
-* Try:
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights.
-> Get more help at https://help.gradle.org.
-
-* Exception is:
-org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:processGithubDebugResources'.
-Caused by: org.gradle.workers.internal.DefaultWorkerExecutor$WorkExecutionException: A failure occurred while executing com.android.build.gradle.internal.res.LinkApplicationAndroidResourcesTask$TaskAction
-Caused by: com.android.builder.internal.aapt.v2.Aapt2Exception: Android resource linking failed
-com.deniscerri.ytdl.app-mergeGithubDebugResources-92:/layout/neon_logo_badge.xml:21: error: resource string/neon_logo_ytdl (aka com.sarokhs.downloader:string/neon_logo_ytdl) not found.
-com.deniscerri.ytdl.app-mergeGithubDebugResources-92:/layout/neon_logo_badge.xml:31: error: resource string/neon_logo_nis (aka com.sarokhs.downloader:string/neon_logo_nis) not found.
-error: failed linking file resources.
-
-	... 2 more
-	Suppressed: java.util.NoSuchElementException: Unable to get absolute path from com.deniscerri.ytdl.app-mergeGithubDebugResources-92:/layout/neon_logo_badge.xml
-                       because com.deniscerri.ytdl.app-mergeGithubDebugResources-92 is not key in sourceSetPathMap.
-
-
-BUILD FAILED in 2m 40s
-30 actionable tasks: 30 executed
+BUILD SUCCESSFUL in 3m 57s
+43 actionable tasks: 43 executed
