@@ -54,7 +54,8 @@ class HistoryPaginatedAdapter(onItemClickListener: OnItemClickListener, activity
         this.onItemClickListener = onItemClickListener
         this.activity = activity
         sharedPreferences = PreferenceManager.getDefaultSharedPreferences(activity)
-        useDownloadCardDesign = sharedPreferences.getBoolean("history_use_download_card_design", false)
+        // SAROKH S: horizontal download cards (with quality badge) are the default look
+        useDownloadCardDesign = sharedPreferences.getBoolean("history_use_download_card_design", true)
     }
 
     class ViewHolder(itemView: View, onItemClickListener: OnItemClickListener?) : RecyclerView.ViewHolder(itemView) {
@@ -217,8 +218,13 @@ class HistoryPaginatedAdapter(onItemClickListener: OnItemClickListener, activity
             author.text = item.author
             author.isVisible = item.author.isNotBlank()
 
+            // real quality of the downloaded file (e.g. 1080P), only when it is a plain value
             val formatNote = card.findViewById<TextView>(R.id.format_note)
-            formatNote.visibility = View.GONE
+            val quality = item.format.format_note.replace("\n", " ").trim()
+            val showQuality = item.downloadPath.size == 1 && quality.isNotBlank() && quality != "?" &&
+                    !quality.contains("generic", ignoreCase = true) && quality.length <= 17
+            formatNote.isVisible = showQuality
+            if (showQuality) formatNote.text = quality.uppercase()
 
             val codec = card.findViewById<TextView>(R.id.codec)
             codec.visibility = View.GONE
@@ -264,7 +270,7 @@ class HistoryPaginatedAdapter(onItemClickListener: OnItemClickListener, activity
                 card.strokeWidth = 5
             } else {
                 card.isChecked = false
-                card.strokeWidth = 0
+                card.strokeWidth = com.deniscerri.ytdl.util.ThemeUtil.cardStrokePx(card.context)
             }
             val finalFilePresent = filesPresent
             card.setOnLongClickListener {
@@ -323,7 +329,7 @@ class HistoryPaginatedAdapter(onItemClickListener: OnItemClickListener, activity
 
     private fun checkCard(card: MaterialCardView, itemID: Long, position: Int) {
         if (card.isChecked) {
-            card.strokeWidth = 0
+            card.strokeWidth = com.deniscerri.ytdl.util.ThemeUtil.cardStrokePx(card.context)
             if (inverted) checkedItems.add(itemID)
             else checkedItems.remove(itemID)
         } else {
