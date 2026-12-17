@@ -1,4 +1,4 @@
-run: https://github.com/hald2020ww/vx/actions/runs/50178025982
+run: https://github.com/hald2020ww/vx/actions/runs/50178363501
 status: 0
 ---- errors ----
 ---- tail (stack frames removed) ----
@@ -80,5 +80,5 @@ w: file:///home/runner/work/vx/vx/app/src/main/java/com/deniscerri/ytdl/work/Dow
 
 [Incubating] Problems report is available at: file:///home/runner/work/vx/vx/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 3m 6s
+BUILD SUCCESSFUL in 3m 2s
 43 actionable tasks: 43 executed
