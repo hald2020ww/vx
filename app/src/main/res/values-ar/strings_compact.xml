@@ -10,4 +10,5 @@
     <string name="compact_title">تنزيل سريع</string>
     <string name="compact_schedule">جدولة</string>
     <string name="compact_default">افتراضي</string>
+    <string name="notif_running">صاروخ S • جاري التنزيل الآن</string>
 </resources>

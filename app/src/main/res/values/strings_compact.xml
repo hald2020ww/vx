@@ -11,4 +11,5 @@
     <string name="compact_title">Quick download</string>
     <string name="compact_schedule">Schedule</string>
     <string name="compact_default">Default</string>
+    <string name="notif_running">SAROKH S • Downloading now</string>
 </resources>
