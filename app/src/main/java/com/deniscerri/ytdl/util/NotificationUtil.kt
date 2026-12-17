@@ -17,6 +17,7 @@ import android.os.Build
 import android.os.Bundle
 import android.text.TextUtils
 import androidx.annotation.RequiresPermission
+import android.widget.RemoteViews
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.FileProvider
@@ -561,14 +562,23 @@ class NotificationUtil(var context: Context) {
                 notificationManager.notify(id, builder.build())
             } else {
                 val notificationBuilder = getBuilder(channel)
+                // SAROKH S: branded expanded body (rocket, title, live % / size / speed / ETA, progress bar)
+                val big = RemoteViews(context.packageName, R.layout.notification_download_big)
+                big.setTextViewText(R.id.notif_title, title ?: "")
+                big.setTextViewText(R.id.notif_stats, contentText)
+                big.setTextViewText(R.id.notif_percent, if (progress in 1..99) "$progress%" else "")
+                big.setProgressBar(R.id.notif_progress, 100, progress, progress == 0 || progress == 100)
                 notificationBuilder.setProgress(100, progress, (progress == 0 || progress == 100))
                     .setContentTitle(title)
-                    .setStyle(NotificationCompat.BigTextStyle().bigText(contentText))
+                    .setStyle(NotificationCompat.DecoratedCustomViewStyle())
+                    .setCustomBigContentView(big)
                     .setGroup(DOWNLOAD_RUNNING_NOTIFICATION_ID.toString())
                     .clearActions()
                     .addAction(0, resources.getString(R.string.pause), pauseNotificationPendingIntent)
                     .addAction(0, resources.getString(R.string.cancel), cancelNotificationPendingIntent)
                 notificationManager.notify(id, notificationBuilder.build())
+                // the builder is shared with other notifications; do not leak this layout into them
+                notificationBuilder.setCustomBigContentView(null).setStyle(null)
             }
         } catch (e: Exception) {
             e.printStackTrace()
